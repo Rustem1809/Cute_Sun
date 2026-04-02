@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- FIXED: Perfect mobile viewport (no zoom, no scaling issues) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Animated Cute Sun</title>
+    <style>
+        body {
+          background: #87CEEB; /* Sky blue */
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          /* FIXED: Mobile full height support */
+          min-height: 100vh;
+          min-height: -webkit-fill-available;
+          overflow: hidden;
+          margin: 0; /* Remove default body margin */
+        }
+
+        .sun-container {
+          position: relative;
+          width: 200px;
+          height: 200px;
+          cursor: pointer;
+          /* FIXED: Mobile touch action */
+          touch-action: manipulation;
+        }
+
+        .sun-body {
+          position: absolute;
+          top: 50px; left: 50px;
+          width: 100px; height: 100px;
+          background: #FFD700;
+          border-radius: 50%;
+          box-shadow: 0 0 50px #FFA500;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* Face Styling */
+        .eyes { display: flex; gap: 20px; margin-bottom: 10px; }
+        .eye { width: 10px; height: 10px; background: #333; border-radius: 50%; transition: 0.2s; }
+        .mouth { width: 30px; height: 15px; border-bottom: 4px solid #333; border-radius: 50%; }
+
+        /* Ray Animation */
+        .ray-container {
+          position: absolute;
+          width: 100%; height: 100%;
+          animation: rotateSun 20s linear infinite;
+        }
+
+        .ray {
+          position: absolute;
+          top: 50%; left: 50%;
+          width: 180px; height: 15px;
+          background: rgba(255, 223, 0, 0.7);
+          border-radius: 10px;
+          transform: translate(-50%, -50%) rotate(calc(var(--i) * 45deg));
+        }
+
+        @keyframes rotateSun {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.1); }
+          100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="sun-container" id="sun">
+        <div class="sun-body">
+            <div class="eyes">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+            </div>
+            <div class="mouth"></div>
+        </div>
+      
+        <div class="ray-container">
+            <div class="ray" style="--i:1"></div>
+            <div class="ray" style="--i:2"></div>
+            <div class="ray" style="--i:3"></div>
+            <div class="ray" style="--i:4"></div>
+            <div class="ray" style="--i:5"></div>
+            <div class="ray" style="--i:6"></div>
+            <div class="ray" style="--i:7"></div>
+            <div class="ray" style="--i:8"></div>
+        </div>
+    </div>
+
+    <script>
+        const sun = document.getElementById('sun');
+        const leftEye = document.querySelector('.left');
+        const rightEye = document.querySelector('.right');
+
+        // FIXED: Support BOTH mouse (desktop) AND touch (mobile) events
+        function blinkEyes() {
+            leftEye.style.transform = 'scaleY(0.1)';
+            rightEye.style.transform = 'scaleY(0.1)';
+        }
+
+        function openEyes() {
+            leftEye.style.transform = 'scaleY(1)';
+            rightEye.style.transform = 'scaleY(1)';
+        }
+
+        // Desktop events
+        sun.addEventListener('mousedown', blinkEyes);
+        sun.addEventListener('mouseup', openEyes);
+        sun.addEventListener('mouseleave', openEyes);
+
+        // Mobile touch events (critical fix!)
+        sun.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Stop mobile browser zoom/jump
+            blinkEyes();
+        });
+        
+        sun.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            openEyes();
+        });
+    </script>
+</body>
+</html>
